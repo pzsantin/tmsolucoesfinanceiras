@@ -1,0 +1,189 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================
+   DESIGN SYSTEM - T&M Soluções Financeiras
+   Cores da marca: azul escuro, cinza azulado, branco e dourado
+   Todas as cores em HSL para compatibilidade com Tailwind
+   ============================================ */
+
+/* Importando fonte elegante do Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    /* === Cores principais === */
+    /* Fundo principal - azul escuro da marca (#212933) */
+    --background: 213 22% 16%;
+    /* Texto principal - branco */
+    --foreground: 0 0% 100%;
+
+    /* === Cards === */
+    /* Fundo dos cards - cinza azulado (#3f4b5b) */
+    --card: 213 18% 30%;
+    --card-foreground: 0 0% 100%;
+
+    /* === Popover === */
+    --popover: 213 22% 16%;
+    --popover-foreground: 0 0% 100%;
+
+    /* === Cor primária - Dourado (#C8A35A) === */
+    --primary: 40 48% 57%;
+    --primary-foreground: 213 22% 16%;
+
+    /* === Cor secundária - Cinza azulado (#3f4b5b) === */
+    --secondary: 213 18% 30%;
+    --secondary-foreground: 0 0% 100%;
+
+    /* === Cores de apoio === */
+    --muted: 213 18% 24%;
+    --muted-foreground: 213 10% 70%;
+
+    /* Cor de destaque - dourado suave */
+    --accent: 40 48% 57%;
+    --accent-foreground: 213 22% 16%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 213 18% 30%;
+    --input: 213 18% 30%;
+    --ring: 40 48% 57%;
+    --radius: 0.75rem;
+
+    /* === Cores customizadas === */
+    /* Dourado principal */
+    --gold: 40 48% 57%;
+    /* Dourado claro para hover */
+    --gold-light: 40 55% 65%;
+    /* Azul escuro da marca */
+    --brand-dark: 213 22% 16%;
+    /* Cinza azulado */
+    --brand-gray: 213 18% 30%;
+
+    /* === Gradientes === */
+    --gradient-gold: linear-gradient(135deg, hsl(40 48% 57%), hsl(40 55% 65%));
+    --gradient-dark: linear-gradient(180deg, hsl(213 22% 16%), hsl(213 18% 12%));
+
+    /* === Sombras === */
+    --shadow-gold: 0 4px 20px -4px hsl(40 48% 57% / 0.3);
+    --shadow-card: 0 8px 32px -8px hsl(0 0% 0% / 0.4);
+
+    /* Sidebar - não usado mas necessário */
+    --sidebar-background: 213 22% 16%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 40 48% 57%;
+    --sidebar-primary-foreground: 213 22% 16%;
+    --sidebar-accent: 213 18% 30%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 213 18% 30%;
+    --sidebar-ring: 40 48% 57%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', sans-serif;
+  }
+
+  /* Fonte decorativa para títulos */
+  h1, h2, h3 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+}
+
+/* === Animações customizadas === */
+@layer utilities {
+  /* Efeito de brilho dourado no hover */
+  .gold-glow {
+    box-shadow: var(--shadow-gold);
+  }
+
+  /* Gradiente de texto dourado */
+  .text-gradient-gold {
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
+
+/* === Botão com preenchimento horizontal (hero) === */
+.btn-slide-fill {
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+  transition: all 250ms;
+  box-shadow: 4px 8px 19px -3px rgba(0,0,0,0.27);
+}
+.btn-slide-fill::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 0;
+  z-index: -1;
+  box-shadow: 4px 8px 19px -3px rgba(0,0,0,0.27);
+  transition: all 250ms;
+  
+}
+.btn-slide-fill:hover::before {
+  width: 100%;
+}
+
+/* Variante dourada: fundo dourado → preenche azul */
+.btn-slide-fill--gold {
+  background-color: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+  border: none;
+}
+.btn-slide-fill--gold::before {
+  background-color: hsl(var(--background));
+}
+.btn-slide-fill--gold:hover {
+  color: hsl(var(--primary));
+}
+
+/* Variante outline: borda dourada → preenche dourado */
+.btn-slide-fill--outline {
+  background-color: transparent;
+  color: hsl(var(--primary));
+  border: 2px solid hsl(var(--primary));
+}
+.btn-slide-fill--outline::before {
+  background-color: hsl(var(--primary));
+}
+.btn-slide-fill--outline:hover {
+  color: hsl(var(--primary-foreground));
+}
+
+/* === Botão com expansão de letras (simulador) === */
+.btn-expand {
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  transition: all 0.5s ease;
+  background-color: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+  box-shadow: hsl(var(--primary) / 0.3) 0 0 8px;
+}
+.btn-expand:hover {
+  letter-spacing: 3px;
+  background-color: hsl(var(--background));
+  color: hsl(var(--primary));
+  box-shadow: hsl(var(--primary) / 0.5) 0px 7px 29px 0px;
+}
+.btn-expand:active {
+  letter-spacing: 3px;
+  background-color: hsl(var(--background));
+  color: hsl(var(--primary));
+  box-shadow: hsl(var(--primary) / 0.5) 0px 0px 0px 0px;
+  transform: translateY(4px);
+  transition: 100ms;
+}
