@@ -72,7 +72,14 @@ const Footer = () => {
               </li>
               <li className="flex items-start gap-3 text-muted-foreground text-sm">
                 <MapPin size={16} className="text-primary flex-shrink-0 mt-0.5" />
-                <span>Rua Dom Pedro II, 1240 - Sala 413, Porto Alegre - RS</span>
+                <a
+                  href="https://maps.app.goo.gl/gprotswA57coUDBq6"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-primary transition-colors break-all"
+                >
+                  Rua Dom Pedro II, 1240 - Sala 413, Porto Alegre - RS
+                </a>
               </li>
             </ul>
           </div>
