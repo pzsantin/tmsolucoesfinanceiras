@@ -37,12 +37,24 @@ const Navbar = () => {
             Contemplados
           </a>
           {/* Botão de contato com destaque dourado */}
-          <a
-            href="#contato"
+          <button
+            onClick={() => {
+              const element = document.getElementById('contato');
+              if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+                const title = document.querySelector('.contato-title');
+                if (title) {
+                  title.classList.add('blink');
+                  setTimeout(() => {
+                    title.classList.remove('blink');
+                  }, 2500); // Duração da animação de 2.5s
+                }
+              }
+            }}
             className="bg-primary text-primary-foreground px-5 py-2 rounded-md font-semibold hover:bg-gold-light transition-colors"
           >
             Fale Conosco
-          </a>
+          </button>
         </div>
 
         {/* Botão do menu hambúrguer - visível apenas em mobile */}

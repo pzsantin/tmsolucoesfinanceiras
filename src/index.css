@@ -63,7 +63,7 @@
     --brand-gray: 213 18% 30%;
 
     /* === Gradientes === */
-    --gradient-gold: linear-gradient(135deg, hsl(40 48% 57%), hsl(40 55% 65%));
+    --gradient-gold: linear-gradient(135deg, #c6a35d, hsl(40 55% 65%));
     --gradient-dark: linear-gradient(180deg, hsl(213 22% 16%), hsl(213 18% 12%));
 
     /* === Sombras === */
@@ -149,6 +149,16 @@
 }
 .btn-slide-fill--gold:hover {
   color: hsl(var(--primary));
+}
+
+/* Animação de transição suave de cor com brilho - destaca e volta gradualmente */
+@keyframes color-transition {
+  0% { color: inherit; text-shadow: none; }
+  50% { color: #c6a35d; text-shadow: 0 0 20px #c6a35d, 0 0 40px #c6a35d; }
+  100% { color: inherit; text-shadow: none; }
+}
+.blink {
+  animation: color-transition 2.5s ease-in-out forwards; /* Transição suave com brilho */
 }
 
 /* Variante outline: borda dourada → preenche dourado */

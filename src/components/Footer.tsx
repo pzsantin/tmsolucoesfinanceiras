@@ -60,7 +60,7 @@ const Footer = () => {
           </div>
 
           <div>
-            <h3 className="text-foreground font-semibold font-display text-lg mb-4">Contato</h3>
+            <h3 className="contato-title text-foreground font-semibold font-display text-lg mb-4">Contato</h3>
             <ul className="space-y-3">
               <li className="flex items-start gap-3 text-muted-foreground text-sm">
                 <Phone size={16} className="text-primary flex-shrink-0 mt-0.5" />
