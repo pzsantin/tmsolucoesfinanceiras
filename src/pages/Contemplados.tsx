@@ -16,9 +16,6 @@ import {
 import { Button } from "@/components/ui/button";
 import { ChevronDown, ChevronUp } from "lucide-react";
 
-// Força o Next.js a não usar cache para esta página, garantindo que os valores atualizados sempre apareçam.
-export const dynamic = "force-dynamic";
-
 /* Dados da tabela de contemplados de imóveis */
 const dadosImoveis = [
   { credito: "R$ 106.000,00", entrada: "R$ 29.500,00", parcela: "09x R$ 1.797,00 + 92x R$ 1.392,00" },

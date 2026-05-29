@@ -2,7 +2,9 @@
    Contém a logo da T&M e links para Consórcios e Contemplados */
 
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { Menu, X } from "lucide-react";
+import { NavLink } from "@/components/NavLink";
 import logo from "@/assets/logoRedonda.svg";
 
 const Navbar = () => {
@@ -15,46 +17,36 @@ const Navbar = () => {
       <div className="container mx-auto flex items-center justify-between py-3 px-4">
 
         {/* Logo + Nome da empresa */}
-        <a href="/" className="flex items-center gap-3">
+        <Link to="/" className="flex items-center gap-3">
           <img src={logo} alt="Logo T&M Soluções Financeiras" className="h-12 w-12 rounded-full" />
           <span className="text-lg font-semibold font-display text-foreground hidden sm:block">
             T&M <span className="text-primary">Soluções</span>
           </span>
-        </a>
+        </Link>
 
         {/* Links de navegação - visíveis em desktop */}
         <div className="hidden md:flex items-center gap-8">
-          <a
-            href="/consorcios"
+          <NavLink
+            to="/consorcios"
             className="text-muted-foreground hover:text-primary transition-colors font-medium"
+            activeClassName="text-primary"
           >
             Consórcios
-          </a>
-          <a
-            href="/contemplados"
+          </NavLink>
+          <NavLink
+            to="/contemplados"
             className="text-muted-foreground hover:text-primary transition-colors font-medium"
+            activeClassName="text-primary"
           >
             Contemplados
-          </a>
+          </NavLink>
           {/* Botão de contato com destaque dourado */}
-          <button
-            onClick={() => {
-              const element = document.getElementById('contato');
-              if (element) {
-                element.scrollIntoView({ behavior: 'smooth' });
-                const title = document.querySelector('.contato-title');
-                if (title) {
-                  title.classList.add('blink');
-                  setTimeout(() => {
-                    title.classList.remove('blink');
-                  }, 2500); // Duração da animação de 2.5s
-                }
-              }
-            }}
+          <a
+            href="/#contato"
             className="bg-primary text-primary-foreground px-5 py-2 rounded-md font-semibold hover:bg-gold-light transition-colors"
           >
             Fale Conosco
-          </button>
+          </a>
         </div>
 
         {/* Botão do menu hambúrguer - visível apenas em mobile */}
@@ -70,13 +62,23 @@ const Navbar = () => {
       {/* Menu mobile - aparece quando menuOpen é true */}
       {menuOpen && (
         <div className="md:hidden bg-background border-t border-border px-4 pb-4 animate-fade-in">
-          <a href="/consorcios" className="block py-3 text-muted-foreground hover:text-primary transition-colors">
+          <NavLink
+            to="/consorcios"
+            className="block py-3 text-muted-foreground hover:text-primary transition-colors"
+            activeClassName="text-primary"
+            onClick={() => setMenuOpen(false)}
+          >
             Consórcios
-          </a>
-          <a href="/contemplados" className="block py-3 text-muted-foreground hover:text-primary transition-colors">
+          </NavLink>
+          <NavLink
+            to="/contemplados"
+            className="block py-3 text-muted-foreground hover:text-primary transition-colors"
+            activeClassName="text-primary"
+            onClick={() => setMenuOpen(false)}
+          >
             Contemplados
-          </a>
-          <a href="#contato" className="block py-3 text-primary font-semibold" onClick={() => setMenuOpen(false)}>
+          </NavLink>
+          <a href="/#contato" className="block py-3 text-primary font-semibold" onClick={() => setMenuOpen(false)}>
             Fale Conosco
           </a>
         </div>

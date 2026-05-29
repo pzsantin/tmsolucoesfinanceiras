@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import heroImage from "@/assets/hero-image.jpg";
 import useScrollReveal from "@/hooks/useScrollReveal";
 
@@ -46,14 +47,14 @@ const HeroSection = () => {
                 href="#simulador"
                 className="btn-slide-fill btn-slide-fill--gold px-8 py-3 rounded-md font-semibold text-center text-lg inline-block"
               >
-                Simular Consórcio
+                <span>Simular Consórcio</span>
               </a>
-              <a
-                href="/consorcios"
+              <Link
+                to="/consorcios"
                 className="btn-slide-fill btn-slide-fill--outline px-8 py-3 rounded-md font-semibold text-center text-lg inline-block"
               >
-                Nossos Planos
-              </a>
+                <span>Nossos Planos</span>
+              </Link>
             </div>
           </div>
         </div>

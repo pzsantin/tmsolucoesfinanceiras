@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -7,9 +9,6 @@
    Cores da marca: azul escuro, cinza azulado, branco e dourado
    Todas as cores em HSL para compatibilidade com Tailwind
    ============================================ */
-
-/* Importando fonte elegante do Google Fonts */
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
 
 @layer base {
   :root {
@@ -63,7 +62,7 @@
     --brand-gray: 213 18% 30%;
 
     /* === Gradientes === */
-    --gradient-gold: linear-gradient(135deg, #c6a35d, hsl(40 55% 65%));
+    --gradient-gold: linear-gradient(135deg, hsl(40 48% 57%), hsl(40 55% 65%));
     --gradient-dark: linear-gradient(180deg, hsl(213 22% 16%), hsl(213 18% 12%));
 
     /* === Sombras === */
@@ -114,35 +113,51 @@
   }
 }
 
-/* === Botão com preenchimento horizontal (hero) === */
+/* === Botão com preenchimento horizontal (hero) ===
+   Usa isolation:isolate para criar contexto de empilhamento próprio,
+   garantindo que o overlay fique atrás do texto. */
 .btn-slide-fill {
   position: relative;
   overflow: hidden;
-  z-index: 1;
-  transition: all 250ms;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 300ms ease, border-color 300ms ease, transform 300ms ease;
   box-shadow: 4px 8px 19px -3px rgba(0,0,0,0.27);
+}
+.btn-slide-fill > * {
+  position: relative;
+  z-index: 3;
+  color: inherit;
+  transition: color 300ms ease;
+}
+.btn-slide-fill:hover > * {
+  color: inherit;
 }
 .btn-slide-fill::before {
   content: "";
   position: absolute;
-  top: 0;
-  left: 0;
-  height: 100%;
-  width: 0;
-  z-index: -1;
-  box-shadow: 4px 8px 19px -3px rgba(0,0,0,0.27);
-  transition: all 250ms;
-  
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 350ms ease;
+  will-change: transform;
 }
 .btn-slide-fill:hover::before {
-  width: 100%;
+  transform: scaleX(1);
 }
 
-/* Variante dourada: fundo dourado → preenche azul */
+/* Variante dourada: idle dourado → preenche escuro da esquerda p/ direita.
+   Usa transform: scaleX para cobrir 100% incluindo cantos arredondados,
+   sem necessidade de trocar o background-color do botão. */
 .btn-slide-fill--gold {
   background-color: hsl(var(--primary));
   color: hsl(var(--primary-foreground));
   border: none;
+  transition: color 300ms ease, transform 300ms ease;
 }
 .btn-slide-fill--gold::before {
   background-color: hsl(var(--background));
@@ -151,21 +166,12 @@
   color: hsl(var(--primary));
 }
 
-/* Animação de transição suave de cor com brilho - destaca e volta gradualmente */
-@keyframes color-transition {
-  0% { color: inherit; text-shadow: none; }
-  50% { color: #c6a35d; text-shadow: 0 0 20px #c6a35d, 0 0 40px #c6a35d; }
-  100% { color: inherit; text-shadow: none; }
-}
-.blink {
-  animation: color-transition 2.5s ease-in-out forwards; /* Transição suave com brilho */
-}
-
-/* Variante outline: borda dourada → preenche dourado */
+/* Variante outline: borda dourada → preenche dourado da esquerda p/ direita. */
 .btn-slide-fill--outline {
   background-color: transparent;
   color: hsl(var(--primary));
   border: 2px solid hsl(var(--primary));
+  transition: color 300ms ease, border-color 300ms ease, transform 300ms ease;
 }
 .btn-slide-fill--outline::before {
   background-color: hsl(var(--primary));

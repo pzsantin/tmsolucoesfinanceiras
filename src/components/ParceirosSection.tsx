@@ -1,8 +1,14 @@
 import logoHS from "@/assets/logo-hs-consorcios.svg";
+import logoBB from "@/assets/logo-bb-consorcios.svg";
 import useScrollReveal from "@/hooks/useScrollReveal";
 
 const ParceirosSection = () => {
   const { ref, isVisible } = useScrollReveal({ threshold: 0.2 });
+
+  const parceiros = [
+    { src: logoHS, alt: "HS Consórcios" },
+    { src: logoBB, alt: "BB Consórcios" },
+  ];
 
   return (
     <section className="py-20" ref={ref}>
@@ -21,17 +27,18 @@ const ParceirosSection = () => {
         </div>
 
         <div
-          className={`flex items-center justify-center transition-all duration-700 delay-300 ${
+          className={`flex flex-wrap items-center justify-center gap-6 md:gap-8 transition-all duration-700 delay-300 ${
             isVisible ? "opacity-100 translate-y-0 scale-100" : "opacity-0 translate-y-8 scale-95"
           }`}
         >
-          <div className="bg-card/50 border border-border rounded-lg px-12 py-8 flex items-center justify-center hover:border-primary/50 transition-colors">
-            <img
-              src={logoHS}
-              alt="HS Consórcios"
-              className="h-12 md:h-16 w-auto"
-            />
-          </div>
+          {parceiros.map((p) => (
+            <div
+              key={p.alt}
+              className="bg-card/50 border border-border rounded-lg px-12 py-8 flex items-center justify-center hover:border-primary/50 transition-colors"
+            >
+              <img src={p.src} alt={p.alt} className="h-16 md:h-20 w-auto" />
+            </div>
+          ))}
         </div>
       </div>
     </section>

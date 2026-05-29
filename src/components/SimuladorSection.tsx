@@ -170,7 +170,7 @@ interface ResultadoSimulacao {
 
 /* URL do Google Apps Script para enviar dados ao Google Sheets
    O usuário precisa configurar o Apps Script no Google Sheets */
-const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwJFI_XvUwnGa0dW2d9VB0Htfw8aSehcS0iQz3KMFvxtacIm-aop13ubXuClsFMjN_d/exec";
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwYourScriptIdHere/exec";
 
 const SimuladorSection = () => {
   const { toast } = useToast();
@@ -219,7 +219,7 @@ const SimuladorSection = () => {
     setLance(0);
     setResultado(null);
     setErroValor("");
-  }, [tipo]);
+  }, [tipo, config.min]);
 
   /* Valida se o valor está dentro da faixa permitida */
   const validarValor = useCallback(
@@ -326,13 +326,15 @@ const SimuladorSection = () => {
     /* Dados que serão enviados ao Google Sheets */
     const dados = {
       nome: nome.trim(),
-      whatsapp: telefone.trim(), // Ajustado para "whatsapp" conforme esperado pelo script
+      telefone: telefone.trim(),
       tipo: resultado.tipo,
-      credito: formatarMoeda(resultado.valorCredito), // Ajustado para "credito" conforme esperado pelo script
+      valorCredito: formatarMoeda(resultado.valorCredito),
       parcela: formatarMoeda(resultado.parcela),
       prazo: `${resultado.prazo} meses`,
-      taxa: `${resultado.taxaAdmin}%`, // Ajustado para "taxa" conforme esperado pelo script
-      lance: resultado.lance > 0 ? formatarMoeda(resultado.lance) : "Não informado", // Ajustado para "Não informado" conforme esperado pelo script
+      taxaAdmin: `${resultado.taxaAdmin}%`,
+      lance: resultado.lance > 0 ? formatarMoeda(resultado.lance) : "Sem lance",
+      saldoDevedor: formatarMoeda(resultado.saldoDevedor),
+      data: new Date().toLocaleDateString("pt-BR"),
     };
 
     try {
@@ -347,7 +349,6 @@ const SimuladorSection = () => {
       toast({
         title: "Interesse enviado com sucesso!",
         description: "Em breve entraremos em contato.",
-        duration: 5000, // 5 segundos
       });
 
       /* Limpa o formulário e fecha o dialog */

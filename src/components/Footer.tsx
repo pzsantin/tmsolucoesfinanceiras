@@ -1,4 +1,6 @@
 import { Instagram, Facebook, Phone, Mail, MapPin, MessageCircle } from "lucide-react";
+import { Link } from "react-router-dom";
+import { NavLink } from "@/components/NavLink";
 import logo from "@/assets/logoRedonda.svg";
 import useScrollReveal from "@/hooks/useScrollReveal";
 
@@ -53,14 +55,34 @@ const Footer = () => {
           <div>
             <h3 className="text-foreground font-semibold font-display text-lg mb-4">Links Rápidos</h3>
             <ul className="space-y-2">
-              <li><a href="/consorcios" className="text-muted-foreground hover:text-primary transition-colors text-sm">Consórcios</a></li>
-              <li><a href="/contemplados" className="text-muted-foreground hover:text-primary transition-colors text-sm">Contemplados</a></li>
-              <li><a href="/#simulador" className="text-muted-foreground hover:text-primary transition-colors text-sm">Simulador</a></li>
+              <li>
+                <NavLink
+                  to="/consorcios"
+                  className="text-muted-foreground hover:text-primary transition-colors text-sm"
+                  activeClassName="text-primary"
+                >
+                  Consórcios
+                </NavLink>
+              </li>
+              <li>
+                <NavLink
+                  to="/contemplados"
+                  className="text-muted-foreground hover:text-primary transition-colors text-sm"
+                  activeClassName="text-primary"
+                >
+                  Contemplados
+                </NavLink>
+              </li>
+              <li>
+                <Link to="/#simulador" className="text-muted-foreground hover:text-primary transition-colors text-sm">
+                  Simulador
+                </Link>
+              </li>
             </ul>
           </div>
 
           <div>
-            <h3 className="contato-title text-foreground font-semibold font-display text-lg mb-4">Contato</h3>
+            <h3 className="text-foreground font-semibold font-display text-lg mb-4">Contato</h3>
             <ul className="space-y-3">
               <li className="flex items-start gap-3 text-muted-foreground text-sm">
                 <Phone size={16} className="text-primary flex-shrink-0 mt-0.5" />
@@ -72,14 +94,7 @@ const Footer = () => {
               </li>
               <li className="flex items-start gap-3 text-muted-foreground text-sm">
                 <MapPin size={16} className="text-primary flex-shrink-0 mt-0.5" />
-                <a
-                  href="https://maps.app.goo.gl/gprotswA57coUDBq6"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-primary transition-colors break-all"
-                >
-                  Rua Dom Pedro II, 1240 - Sala 413, Porto Alegre - RS
-                </a>
+                <span>Rua Dom Pedro II, 1240 - Sala 413, Porto Alegre - RS</span>
               </li>
             </ul>
           </div>
